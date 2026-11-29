@@ -19,7 +19,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Privacy() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-12">
-      <p className="text-sm text-slate-500">最后更新：2026 年 11 月 26 日 · 适用产品：Tabyard Chrome 扩展</p>
+      <p className="text-sm text-slate-500">最后更新：2026 年 11 月 29 日 · 适用产品：Tabyard Chrome 扩展</p>
       <h1 className="mt-2 text-3xl font-medium tracking-tight">隐私政策</h1>
       <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         Tabyard（以下简称"我们"）是一款 Chrome 扩展，可根据你自定义的规则将标签页自动归入 Chrome
@@ -30,7 +30,7 @@ function Privacy() {
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong className="text-ink dark:text-slate-100">标签页网址与标题</strong>：通过 <code>tabs</code>{' '}
-            权限读取，仅用于在本地匹配你的分组规则（域名、路径、关键词、正则）。匹配过程完全在扩展内部完成，
+            权限读取，在本地匹配你的分组规则（域名、路径、关键词、正则）。匹配过程完全在扩展内部完成，
             <strong className="text-ink dark:text-slate-100">我们不会将你的浏览记录传输到任何服务器</strong>。
           </li>
           <li>
@@ -63,7 +63,7 @@ function Privacy() {
             你在网站 MCP 页面生成的 MCP API key。我们只保存密钥的哈希。持有该密钥的程序可以读取并修改已同步的收藏和分组规则，每月最多 1000 次工具调用。密钥只完整显示一次，可随时作废。我们不会把这些数据发给模型服务商；是否把密钥交给某个客户端由你决定。
           </li>
         </ul>
-        <p>除你主动保存并通过 Pro 同步的收藏外，我们<strong className="text-ink dark:text-slate-100">不会</strong>上传标签页网址、标题或浏览记录。X 抓取缓存保留在本机，导入收藏集后才参与同步。</p>
+        <p>云同步只处理你主动保存的收藏。X 抓取缓存保留在本机，导入收藏集后才参与同步。</p>
       </Section>
 
       <Section title="三、我们绝不做的事">
@@ -77,6 +77,9 @@ function Privacy() {
       <Section title="四、数据保留与删除">
         <p>
           同步的规则、设置与收藏集仅在账号有效期内保留。你可以随时在扩展设置中退出登录并删除云端数据，或联系我们要求彻底删除账号数据。
+        </p>
+        <p>
+          当你生成收藏集分享链接时，我们会保存你填写的收藏集名称和预览中的标题、网址。任何拿到链接的人都能查看这份快照。你可以在生成链接的浏览器中撤销分享，撤销会删除服务器上的快照。
         </p>
       </Section>
 
@@ -96,7 +99,7 @@ function Privacy() {
 
       <hr className="my-12 border-slate-200 dark:border-slate-700" />
 
-      <p className="text-sm text-slate-500">Last updated: November 26, 2026 · Applies to: Tabyard Chrome extension</p>
+      <p className="text-sm text-slate-500">Last updated: November 29, 2026 · Applies to: Tabyard Chrome extension</p>
       <h1 className="mt-2 text-3xl font-medium tracking-tight">Privacy Policy</h1>
       <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         Tabyard ("we", "our") is a Chrome extension that automatically sorts your browser tabs into native Chrome tab
@@ -107,7 +110,7 @@ function Privacy() {
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong className="text-ink dark:text-slate-100">Tab URLs and page titles</strong>: read via the{' '}
-            <code>tabs</code> permission solely to match your grouping rules (domain, path, keyword, regex). Matching
+            <code>tabs</code> permission to match your grouping rules (domain, path, keyword, regex). Matching
             happens entirely inside the extension on your device.{' '}
             <strong className="text-ink dark:text-slate-100">
               We do not transmit your browsing history to any server.
@@ -156,8 +159,7 @@ function Privacy() {
           </li>
         </ul>
         <p>
-          Apart from items you save to your collection and sync with Pro, we do <strong className="text-ink dark:text-slate-100">not</strong> upload tab URLs, page titles, or
-          browsing history. The X fetch cache stays on your device; posts only sync after you import them into your collection.
+          Collection sync applies to links you choose to save. The X fetch cache stays on your device, and posts sync after you import them into your collection.
         </p>
       </Section>
 
@@ -173,6 +175,10 @@ function Privacy() {
         <p>
           Synced rules, settings, and collections are kept only while your account is active. You may sign out and delete cloud data
           anytime in the extension options, or contact us to request full deletion.
+        </p>
+        <p>
+          When you create a collection share link, we store the collection name and a snapshot of the titles and web addresses shown in your preview.
+          Anyone with the link can view it. You can revoke the link in the browser that created it to delete the snapshot from our servers.
         </p>
       </Section>
 

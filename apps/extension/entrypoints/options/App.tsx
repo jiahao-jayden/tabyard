@@ -55,13 +55,13 @@ export default function App() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-6 py-10">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col items-start gap-4 md:flex-row md:justify-between">
         <div>
           <h1 className="flex items-center gap-3 text-3xl font-medium tracking-tight">
             <img src="/logo.svg" alt="" className="size-9" />{t('app.title')}</h1>
           <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">{t('app.subtitle')}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {plan === 'free' && (
             <Button onClick={() => void browser.tabs.create({ url: `${API_URL}/api/checkout` })}>
               <Crown />
@@ -88,7 +88,7 @@ export default function App() {
       </div>
 
       <Tabs value={panel} onValueChange={(v) => setPanel(v as PanelId)}>
-        <TabsList>
+        <TabsList className="max-w-full flex-wrap max-sm:rounded-2xl max-sm:[&>button]:px-2">
           <TabsTrigger value="groups">
             <Layers />
             {t('tabs.groups')}

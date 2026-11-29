@@ -1,7 +1,7 @@
 // 网页收藏集：与配置共用版本号和锁，Pro 用户参与云同步
 import { browser } from 'wxt/browser';
 import { CONFIG_LOCK, saveConfigLocked, withLock } from '../rules';
-import { collectSchema, stampCollect, type Bookmark, type Folder, type CollectData } from '@tabyard/shared';
+import { collectSchema, stampCollect, type Bookmark, type CollectionShare, type Folder, type CollectData } from '@tabyard/shared';
 import { COLLECT_KEY, normalizeUrl } from './url';
 
 export type { Bookmark, Folder, CollectData, TweetSource } from '@tabyard/shared';
@@ -43,19 +43,38 @@ export function addBookmark(input: BookmarkInput): Promise<Bookmark> {
 }
 
 /** 批量导入：已收藏的网址跳过（不改动其文件夹），返回新增数量 */
-export function importBookmarks(items: (BookmarkInput & { createdAt: number })[]): Promise<number> {
+export function importBookmarks(items: (BookmarkInput & { createdAt: number })[], newFolderName?: string): Promise<number> {
   return mutate((data) => {
-    const known = new Set(data.bookmarks.map((b) => b.url));
+    const known = new Set(data.bookmarks.map((b) => normalizeUrl(b.url)));
+    let folder: Folder | undefined;
     let added = 0;
     for (const item of items) {
       const url = normalizeUrl(item.url);
       if (known.has(url)) continue;
       known.add(url);
-      data.bookmarks.push({ ...item, url, id: crypto.randomUUID() });
+      if (newFolderName && !folder) {
+        folder = { id: crypto.randomUUID(), name: newFolderName };
+        data.folders.push(folder);
+      }
+      data.bookmarks.push({ ...item, url, id: crypto.randomUUID(), folderId: folder?.id ?? item.folderId });
       added++;
     }
+    if (folder) collectSchema.parse(data);
     return added;
   });
+}
+
+export function importCollectionShare(collection: CollectionShare): Promise<number> {
+  const now = Date.now();
+  return importBookmarks(collection.bookmarks.map(({ url, title }, index) => ({
+    url,
+    title,
+    createdAt: now - index,
+    description: '',
+    image: '',
+    favicon: '',
+    folderId: null,
+  })), collection.name);
 }
 
 export function removeBookmarkByUrl(url: string): Promise<void> {

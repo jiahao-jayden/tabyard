@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { browser } from 'wxt/browser';
-import { Download, Search, Settings2, Sparkles } from 'lucide-react';
+import { Download, Link2, Search, Settings2, Share2, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { hostnameOf } from '@tabyard/shared';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { loadModelConfig, type ModelConfig } from '@/utils/collect/llm';
 import { COLLECT_KEY } from '@/utils/collect/url';
@@ -12,6 +13,7 @@ import {
   deleteBookmarks, loadCollect, moveBookmarks, type Bookmark, type CollectData,
 } from '@/utils/collect/store';
 import { BookmarkCard } from './BookmarkCard';
+import { CollectionShareDialog, type CollectionShareMode } from './CollectionShareDialog';
 import { EditBookmarkDialog } from './EditBookmarkDialog';
 import { FolderSidebar, type FolderFilter } from './FolderSidebar';
 import { ModelSettingsDialog } from './ModelSettingsDialog';
@@ -32,6 +34,7 @@ export function CollectionPanel() {
   const [editing, setEditing] = useState<Bookmark | null>(null);
   const [modelOpen, setModelOpen] = useState(false);
   const [xOpen, setXOpen] = useState(false);
+  const [share, setShare] = useState<CollectionShareMode | null>(null);
   /** 非空表示整理对话框已打开 */
   const [organizing, setOrganizing] = useState<ModelConfig | null>(null);
 
@@ -57,7 +60,19 @@ export function CollectionPanel() {
   if (!data) return null;
 
   /** 只统计当前可见的选中项；其他上下文删除了收藏时，残留的 id 不会被计入 */
-  const chosen = visible.filter((b) => selected.has(b.id)).map((b) => b.id);
+  const chosen = visible.filter((b) => selected.has(b.id));
+  const folder = data.folders.find((item) => item.id === filter);
+  const inShareScope = (b: Bookmark) => filter === 'all' || b.folderId === (filter === 'none' ? null : filter);
+  const shareName = folder?.name || t(filter === 'none' ? 'collect.unfiled' : 'collect.title');
+
+  const startShare = (bookmarks: Bookmark[], name: string) => setShare({
+    type: 'publish',
+    collection: { name, bookmarks: bookmarks.map(({ title, url }) => ({ title, url })) },
+  });
+  const shareFolder = () => {
+    const bookmarks = data.bookmarks.filter(inShareScope).sort((a, b) => b.createdAt - a.createdAt);
+    startShare(bookmarks, shareName);
+  };
 
   const changeFilter = (next: FolderFilter) => {
     setFilter(next);
@@ -78,13 +93,13 @@ export function CollectionPanel() {
   };
 
   const moveChosen = (folderId: string | null) => {
-    void moveBookmarks(chosen, folderId);
+    void moveBookmarks(chosen.map((b) => b.id), folderId);
     setSelected(new Set());
   };
 
   const deleteChosen = () => {
     if (!window.confirm(t('collect.deleteConfirm', { n: chosen.length }))) return;
-    void deleteBookmarks(chosen);
+    void deleteBookmarks(chosen.map((b) => b.id));
     setSelected(new Set());
   };
 
@@ -93,7 +108,25 @@ export function CollectionPanel() {
       <CardHeader>
         <CardTitle>{t('collect.title')}</CardTitle>
         <CardDescription>{t('collect.desc')}</CardDescription>
-        <CardAction className="flex items-center gap-2">
+        <CardAction className="flex flex-wrap items-center gap-2 max-md:col-start-1 max-md:col-span-2 max-md:row-start-3 max-md:row-span-1 max-md:justify-self-start max-md:pt-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm"><Share2 />{t('collectionShare.menu')}</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuItem disabled={!data.bookmarks.some(inShareScope)} onSelect={shareFolder}>
+                <Share2 />
+                {t(filter === 'all' ? 'collectionShare.all' : filter === 'none' ? 'collectionShare.unfiled' : 'collectionShare.folder')}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => setShare({ type: 'import' })}>
+                <Download />{t('collectionShare.import')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setShare({ type: 'manage' })}>
+                <Link2 />{t('collectionShare.manage')}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button variant="outline" size="sm" onClick={() => setXOpen(true)}>
             <Download />
             {t('x.open')}
@@ -119,6 +152,7 @@ export function CollectionPanel() {
               onClear={() => setSelected(new Set())}
               onMove={moveChosen}
               onDelete={deleteChosen}
+              onShare={() => startShare(chosen, shareName)}
             />
           ) : (
             <div className="flex items-center gap-2">
@@ -171,6 +205,7 @@ export function CollectionPanel() {
       <OrganizeDialog config={organizing} data={data} onClose={() => setOrganizing(null)} />
       <XBookmarksDialog open={xOpen} data={data} onClose={() => setXOpen(false)} />
       <EditBookmarkDialog bookmark={editing} onClose={() => setEditing(null)} />
+      {share && <CollectionShareDialog mode={share} onClose={() => setShare(null)} />}
     </Card>
   );
 }

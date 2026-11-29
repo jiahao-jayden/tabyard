@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, FolderInput, Trash2, X } from 'lucide-react';
+import { ChevronDown, FolderInput, Share2, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import type { Folder } from '@/utils/collect/store';
 import { FolderMenuItems } from './FolderMenuItems';
 
 export function SelectionBar({
-  count, total, folders, onSelectAll, onClear, onMove, onDelete,
+  count, total, folders, onSelectAll, onClear, onMove, onDelete, onShare,
 }: {
   count: number;
   total: number;
@@ -15,17 +15,21 @@ export function SelectionBar({
   onClear: () => void;
   onMove: (folderId: string | null) => void;
   onDelete: () => void;
+  onShare: () => void;
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex h-9 items-center gap-2 rounded-full border bg-white/80 pr-1 pl-4 text-sm">
-      <span className="font-medium">{t('collect.selected', { n: count })}</span>
+    <div className="flex min-h-9 flex-wrap items-center gap-2 rounded-2xl border bg-white/80 py-1 pr-1 pl-3 text-sm">
+      <span className="font-medium tabular-nums">{t('collect.selected', { n: count })}</span>
       {count < total && (
         <Button variant="link" size="sm" className="px-1" onClick={onSelectAll}>
           {t('collect.selectAll')}
         </Button>
       )}
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
+        <Button variant="outline" size="sm" onClick={onShare}>
+          <Share2 />{t('collectionShare.menu')}
+        </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">

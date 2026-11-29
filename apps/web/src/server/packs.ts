@@ -92,7 +92,7 @@ export async function getPack(input: string): Promise<PackDetail | null> {
   return { ...toSummary(row), md5: row.md5, pack: JSON.parse(row.content) as RulePack };
 }
 
-async function digestHex(algorithm: 'MD5' | 'SHA-256', text: string): Promise<string> {
+export async function digestHex(algorithm: 'MD5' | 'SHA-256', text: string): Promise<string> {
   const buf = await crypto.subtle.digest(algorithm, new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }

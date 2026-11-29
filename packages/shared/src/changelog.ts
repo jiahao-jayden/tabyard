@@ -13,6 +13,26 @@ export interface ChangelogEntry {
 /** 更新日志，最新在前。扩展升级提示和官网 /changelog 共用；发版时在最前面加一条，版本号与扩展 package.json 一致；应用店上架状态由官网实时查询，不用在这里维护 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.8.0',
+    date: '2026-11-29',
+    zh: {
+      title: '用链接分享收藏集',
+      items: [
+        '在收藏集里分享全部收藏、一个文件夹或选中的条目。链接保存生成时的标题和网址，拿到链接的人可以直接在网页上查看。',
+        '在扩展里粘贴分享链接即可预览并导入。新收藏会放进以分享名称命名的文件夹，已有网址自动跳过。',
+        '在生成链接的浏览器里打开「管理分享链接」，随时撤销分享。',
+      ],
+    },
+    en: {
+      title: 'Share a collection with a link',
+      items: [
+        'Share all your saved links, a folder, or selected items. Anyone with the link can open a snapshot of the titles and web addresses in their browser.',
+        'Paste a share link in the extension to preview and import it. New links go into a folder named after the share. Existing links are skipped.',
+        'Open Manage shared links in the browser that created a link to revoke it at any time.',
+      ],
+    },
+  },
+  {
     version: '1.7.5',
     date: '2026-11-28',
     zh: {

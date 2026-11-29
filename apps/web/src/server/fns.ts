@@ -18,6 +18,7 @@ import {
 import { normalizeCode } from '@tabyard/shared';
 import { GROUP_COLORS } from '@tabyard/shared';
 import { getStoreVersion } from './chrome-store';
+import { getCollectionShare } from './collection-shares';
 import { createMcpKey, getMcpKeyStatus, revokeMcpKey } from './mcp';
 import { getPack, listOfficialPacks, listPacks, updateOfficialPack } from './packs';
 import { requireProUser } from './sync';
@@ -29,6 +30,10 @@ export const fetchPacks = createServerFn({ method: 'GET' })
 export const fetchPack = createServerFn({ method: 'GET' })
   .validator((code: string) => code)
   .handler(({ data }) => getPack(data));
+
+export const fetchCollectionShare = createServerFn({ method: 'GET' })
+  .validator((id: string) => id)
+  .handler(({ data }) => getCollectionShare(data));
 
 export const fetchSession = createServerFn({ method: 'GET' }).handler(async () => {
   const session = await auth.api.getSession({ headers: getRequestHeaders() });

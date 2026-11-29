@@ -32,7 +32,7 @@ function Layout() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#f4f0e6]/40 via-transparent to-[#f4f0e6]/60 dark:from-[#121820]/80 dark:via-[#121820]/75 dark:to-[#121820]/90" />
       </div>
 
-      <header className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 md:px-8">
+      <header className="mx-auto flex min-h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 py-2 md:px-8">
         <Link
           to="/{-$locale}"
           params={{ locale: param }}
@@ -41,25 +41,25 @@ function Layout() {
           <img src="/logo.svg" alt="" className="size-7" />
           <span className="max-sm:sr-only">{t.siteName}</span>
         </Link>
-        <nav className="flex items-center gap-1.5 whitespace-nowrap text-sm sm:gap-2">
+        <nav className="flex flex-wrap items-center justify-end gap-1 whitespace-nowrap text-sm sm:gap-2">
           <Link
             to="/{-$locale}/packs"
             params={{ locale: param }}
-            className="frost rounded-full px-3 py-1.5 transition hover:bg-white/80 sm:px-4 dark:hover:bg-white/10"
+            className="frost rounded-full px-2 py-1.5 transition hover:bg-white/80 sm:px-4 dark:hover:bg-white/10"
           >
             {t.navPacks}
           </Link>
           <Link
             to="/{-$locale}/pricing"
             params={{ locale: param }}
-            className="frost rounded-full px-3 py-1.5 transition hover:bg-white/80 sm:px-4 dark:hover:bg-white/10"
+            className="frost rounded-full px-2 py-1.5 transition hover:bg-white/80 sm:px-4 dark:hover:bg-white/10"
           >
             {t.navPricing}
           </Link>
           <Link
             to="/{-$locale}/mcp"
             params={{ locale: param }}
-            className="frost rounded-full px-3 py-1.5 transition hover:bg-white/80 sm:px-4 dark:hover:bg-white/10"
+            className="frost rounded-full px-2 py-1.5 transition hover:bg-white/80 sm:px-4 dark:hover:bg-white/10"
           >
             {t.navMcp}
           </Link>
@@ -124,7 +124,7 @@ function Layout() {
             <Link
               to="/{-$locale}/login"
               params={{ locale: param }}
-              className="frost rounded-full px-3 py-1.5 transition hover:bg-white/80 sm:px-4 dark:hover:bg-white/10"
+              className="frost rounded-full px-2 py-1.5 transition hover:bg-white/80 sm:px-4 dark:hover:bg-white/10"
             >
               {t.signIn}
             </Link>

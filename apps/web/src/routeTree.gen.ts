@@ -14,6 +14,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
+import { Route as ApiCollectionSharesRouteImport } from './routes/api/collection-shares'
 import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ApiPacksRouteImport } from './routes/api/packs'
 import { Route as ApiPlanRouteImport } from './routes/api/plan'
@@ -26,8 +27,10 @@ import { Route as Char123LocaleChar125McpRouteImport } from './routes/{-$locale}
 import { Route as Char123LocaleChar125PacksRouteImport } from './routes/{-$locale}/packs'
 import { Route as Char123LocaleChar125PricingRouteImport } from './routes/{-$locale}/pricing'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as ApiCollectionSharesIdRouteImport } from './routes/api/collection-shares.$id'
 import { Route as ApiCreemWebhookRouteImport } from './routes/api/creem.webhook'
 import { Route as ApiPacksCodeRouteImport } from './routes/api/packs.$code'
+import { Route as Char123LocaleChar125CIdRouteImport } from './routes/{-$locale}/c.$id'
 import { Route as Char123LocaleChar125GiftCodeRouteImport } from './routes/{-$locale}/gift.$code'
 import { Route as Char123LocaleChar125PCodeRouteImport } from './routes/{-$locale}/p.$code'
 
@@ -55,6 +58,11 @@ const Char123LocaleChar125RouteRoute =
 const ApiCheckoutRoute = ApiCheckoutRouteImport.update({
   id: '/api/checkout',
   path: '/api/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCollectionSharesRoute = ApiCollectionSharesRouteImport.update({
+  id: '/api/collection-shares',
+  path: '/api/collection-shares',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiMcpRoute = ApiMcpRouteImport.update({
@@ -122,6 +130,11 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCollectionSharesIdRoute = ApiCollectionSharesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiCollectionSharesRoute,
+} as any)
 const ApiCreemWebhookRoute = ApiCreemWebhookRouteImport.update({
   id: '/api/creem/webhook',
   path: '/api/creem/webhook',
@@ -131,6 +144,11 @@ const ApiPacksCodeRoute = ApiPacksCodeRouteImport.update({
   id: '/$code',
   path: '/$code',
   getParentRoute: () => ApiPacksRoute,
+} as any)
+const Char123LocaleChar125CIdRoute = Char123LocaleChar125CIdRouteImport.update({
+  id: '/c/$id',
+  path: '/c/$id',
+  getParentRoute: () => Char123LocaleChar125RouteRoute,
 } as any)
 const Char123LocaleChar125GiftCodeRoute =
   Char123LocaleChar125GiftCodeRouteImport.update({
@@ -151,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/api/checkout': typeof ApiCheckoutRoute
+  '/api/collection-shares': typeof ApiCollectionSharesRouteWithChildren
   '/api/mcp': typeof ApiMcpRoute
   '/api/packs': typeof ApiPacksRouteWithChildren
   '/api/plan': typeof ApiPlanRoute
@@ -163,8 +182,10 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/pricing': typeof Char123LocaleChar125PricingRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/collection-shares/$id': typeof ApiCollectionSharesIdRoute
   '/api/creem/webhook': typeof ApiCreemWebhookRoute
   '/api/packs/$code': typeof ApiPacksCodeRoute
+  '/{-$locale}/c/$id': typeof Char123LocaleChar125CIdRoute
   '/{-$locale}/gift/$code': typeof Char123LocaleChar125GiftCodeRoute
   '/{-$locale}/p/$code': typeof Char123LocaleChar125PCodeRoute
 }
@@ -173,6 +194,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/api/checkout': typeof ApiCheckoutRoute
+  '/api/collection-shares': typeof ApiCollectionSharesRouteWithChildren
   '/api/mcp': typeof ApiMcpRoute
   '/api/packs': typeof ApiPacksRouteWithChildren
   '/api/plan': typeof ApiPlanRoute
@@ -185,8 +207,10 @@ export interface FileRoutesByTo {
   '/{-$locale}/pricing': typeof Char123LocaleChar125PricingRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/collection-shares/$id': typeof ApiCollectionSharesIdRoute
   '/api/creem/webhook': typeof ApiCreemWebhookRoute
   '/api/packs/$code': typeof ApiPacksCodeRoute
+  '/{-$locale}/c/$id': typeof Char123LocaleChar125CIdRoute
   '/{-$locale}/gift/$code': typeof Char123LocaleChar125GiftCodeRoute
   '/{-$locale}/p/$code': typeof Char123LocaleChar125PCodeRoute
 }
@@ -197,6 +221,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/api/checkout': typeof ApiCheckoutRoute
+  '/api/collection-shares': typeof ApiCollectionSharesRouteWithChildren
   '/api/mcp': typeof ApiMcpRoute
   '/api/packs': typeof ApiPacksRouteWithChildren
   '/api/plan': typeof ApiPlanRoute
@@ -209,8 +234,10 @@ export interface FileRoutesById {
   '/{-$locale}/pricing': typeof Char123LocaleChar125PricingRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/collection-shares/$id': typeof ApiCollectionSharesIdRoute
   '/api/creem/webhook': typeof ApiCreemWebhookRoute
   '/api/packs/$code': typeof ApiPacksCodeRoute
+  '/{-$locale}/c/$id': typeof Char123LocaleChar125CIdRoute
   '/{-$locale}/gift/$code': typeof Char123LocaleChar125GiftCodeRoute
   '/{-$locale}/p/$code': typeof Char123LocaleChar125PCodeRoute
 }
@@ -222,6 +249,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/api/checkout'
+    | '/api/collection-shares'
     | '/api/mcp'
     | '/api/packs'
     | '/api/plan'
@@ -234,8 +262,10 @@ export interface FileRouteTypes {
     | '/{-$locale}/pricing'
     | '/{-$locale}/'
     | '/api/auth/$'
+    | '/api/collection-shares/$id'
     | '/api/creem/webhook'
     | '/api/packs/$code'
+    | '/{-$locale}/c/$id'
     | '/{-$locale}/gift/$code'
     | '/{-$locale}/p/$code'
   fileRoutesByTo: FileRoutesByTo
@@ -244,6 +274,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/api/checkout'
+    | '/api/collection-shares'
     | '/api/mcp'
     | '/api/packs'
     | '/api/plan'
@@ -256,8 +287,10 @@ export interface FileRouteTypes {
     | '/{-$locale}/pricing'
     | '/{-$locale}'
     | '/api/auth/$'
+    | '/api/collection-shares/$id'
     | '/api/creem/webhook'
     | '/api/packs/$code'
+    | '/{-$locale}/c/$id'
     | '/{-$locale}/gift/$code'
     | '/{-$locale}/p/$code'
   id:
@@ -267,6 +300,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/api/checkout'
+    | '/api/collection-shares'
     | '/api/mcp'
     | '/api/packs'
     | '/api/plan'
@@ -279,8 +313,10 @@ export interface FileRouteTypes {
     | '/{-$locale}/pricing'
     | '/{-$locale}/'
     | '/api/auth/$'
+    | '/api/collection-shares/$id'
     | '/api/creem/webhook'
     | '/api/packs/$code'
+    | '/{-$locale}/c/$id'
     | '/{-$locale}/gift/$code'
     | '/{-$locale}/p/$code'
   fileRoutesById: FileRoutesById
@@ -291,6 +327,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
+  ApiCollectionSharesRoute: typeof ApiCollectionSharesRouteWithChildren
   ApiMcpRoute: typeof ApiMcpRoute
   ApiPacksRoute: typeof ApiPacksRouteWithChildren
   ApiPlanRoute: typeof ApiPlanRoute
@@ -335,6 +372,13 @@ declare module '@tanstack/react-router' {
       path: '/api/checkout'
       fullPath: '/api/checkout'
       preLoaderRoute: typeof ApiCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/collection-shares': {
+      id: '/api/collection-shares'
+      path: '/api/collection-shares'
+      fullPath: '/api/collection-shares'
+      preLoaderRoute: typeof ApiCollectionSharesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/mcp': {
@@ -421,6 +465,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/collection-shares/$id': {
+      id: '/api/collection-shares/$id'
+      path: '/$id'
+      fullPath: '/api/collection-shares/$id'
+      preLoaderRoute: typeof ApiCollectionSharesIdRouteImport
+      parentRoute: typeof ApiCollectionSharesRoute
+    }
     '/api/creem/webhook': {
       id: '/api/creem/webhook'
       path: '/api/creem/webhook'
@@ -434,6 +485,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/packs/$code'
       preLoaderRoute: typeof ApiPacksCodeRouteImport
       parentRoute: typeof ApiPacksRoute
+    }
+    '/{-$locale}/c/$id': {
+      id: '/{-$locale}/c/$id'
+      path: '/c/$id'
+      fullPath: '/{-$locale}/c/$id'
+      preLoaderRoute: typeof Char123LocaleChar125CIdRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/gift/$code': {
       id: '/{-$locale}/gift/$code'
@@ -459,6 +517,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125PacksRoute: typeof Char123LocaleChar125PacksRoute
   Char123LocaleChar125PricingRoute: typeof Char123LocaleChar125PricingRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
+  Char123LocaleChar125CIdRoute: typeof Char123LocaleChar125CIdRoute
   Char123LocaleChar125GiftCodeRoute: typeof Char123LocaleChar125GiftCodeRoute
   Char123LocaleChar125PCodeRoute: typeof Char123LocaleChar125PCodeRoute
 }
@@ -471,6 +530,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125PacksRoute: Char123LocaleChar125PacksRoute,
     Char123LocaleChar125PricingRoute: Char123LocaleChar125PricingRoute,
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
+    Char123LocaleChar125CIdRoute: Char123LocaleChar125CIdRoute,
     Char123LocaleChar125GiftCodeRoute: Char123LocaleChar125GiftCodeRoute,
     Char123LocaleChar125PCodeRoute: Char123LocaleChar125PCodeRoute,
   }
@@ -479,6 +539,17 @@ const Char123LocaleChar125RouteRouteWithChildren =
   Char123LocaleChar125RouteRoute._addFileChildren(
     Char123LocaleChar125RouteRouteChildren,
   )
+
+interface ApiCollectionSharesRouteChildren {
+  ApiCollectionSharesIdRoute: typeof ApiCollectionSharesIdRoute
+}
+
+const ApiCollectionSharesRouteChildren: ApiCollectionSharesRouteChildren = {
+  ApiCollectionSharesIdRoute: ApiCollectionSharesIdRoute,
+}
+
+const ApiCollectionSharesRouteWithChildren =
+  ApiCollectionSharesRoute._addFileChildren(ApiCollectionSharesRouteChildren)
 
 interface ApiPacksRouteChildren {
   ApiPacksCodeRoute: typeof ApiPacksCodeRoute
@@ -498,6 +569,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,
+  ApiCollectionSharesRoute: ApiCollectionSharesRouteWithChildren,
   ApiMcpRoute: ApiMcpRoute,
   ApiPacksRoute: ApiPacksRouteWithChildren,
   ApiPlanRoute: ApiPlanRoute,
