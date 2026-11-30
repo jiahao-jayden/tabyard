@@ -106,7 +106,7 @@
    * - 文字侧补回圆角吃掉的平均宽度：r * (1 - pi / 4) * (r / pill)
    * - --r 基于实际半高 --pill 计算，避免 999px 导致公式失真
    */
-  [data-slot="button"][data-pill] {
+  [data-pill] {
     --pill: calc(var(--py) + 0.5lh + var(--bw, 1px));
     --r: var(--pill);
     padding-block: var(--py);
@@ -115,30 +115,30 @@
     border-radius: var(--r);
   }
 
-  [data-slot="button"][data-pill] > svg {
+  [data-pill] > svg {
     --edge: calc(var(--py) + (1lh - var(--icon-size, 1lh)) / 2 - var(--px));
   }
 
-  [data-slot="button"][data-pill] > :not(svg):not(.sr-only) {
+  [data-pill] > :not(svg):not(.sr-only) {
     --edge: calc(var(--r) * (1 - pi / 4) * var(--r) / var(--pill));
   }
 
-  [data-slot="button"][data-pill] > :first-child {
+  [data-pill] > :first-child {
     margin-inline-start: var(--edge, 0px);
   }
 
-  [data-slot="button"][data-pill] > :last-child {
+  [data-pill] > :last-child {
     margin-inline-end: var(--edge, 0px);
   }
 
   /* 全宽居中按钮的内容不在两端圆弧处，取消端侧偏移以保持严格居中 */
-  [data-slot="button"][data-pill].w-full > :first-child,
-  [data-slot="button"][data-pill].flex-1 > :first-child {
+  [data-pill].w-full > :first-child,
+  [data-pill].flex-1 > :first-child {
     margin-inline-start: 0px;
   }
 
-  [data-slot="button"][data-pill].w-full > :last-child,
-  [data-slot="button"][data-pill].flex-1 > :last-child {
+  [data-pill].w-full > :last-child,
+  [data-pill].flex-1 > :last-child {
     margin-inline-end: 0px;
   }
 }
