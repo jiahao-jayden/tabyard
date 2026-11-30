@@ -27,16 +27,16 @@ function Landing() {
           <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ '--i': 2 } as React.CSSProperties}>
             <a
               href={INSTALL_URL}
-              className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-white shadow-[0_8px_24px_rgb(34_43_53/0.18)] transition hover:bg-ink/85 active:scale-[0.98] dark:bg-slate-100 dark:text-ink dark:hover:bg-slate-100/85"
+              className="pill-btn inline-flex items-center justify-center bg-ink text-sm font-medium text-white shadow-[0_8px_24px_rgb(34_43_53/0.18)] transition [--px:1.25rem] [--py:0.75rem] hover:bg-ink/85 active:scale-[0.98] dark:bg-slate-100 dark:text-ink dark:hover:bg-slate-100/85"
             >
-              {t.install}
+              <span>{t.install}</span>
             </a>
             <Link
               to="/{-$locale}/packs"
               params={{ locale: param }}
-              className="frost inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm transition hover:bg-white/80 active:scale-[0.98] dark:hover:bg-white/10"
+              className="frost pill-btn inline-flex items-center text-sm transition [--bw:1px] [--icon-size:1rem] [--px:1.25rem] [--py:0.75rem] hover:bg-white/80 active:scale-[0.98] dark:hover:bg-white/10"
             >
-              {t.browsePacks}
+              <span>{t.browsePacks}</span>
               <ArrowRight className="size-4" />
             </Link>
           </div>

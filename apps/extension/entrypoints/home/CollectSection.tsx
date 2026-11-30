@@ -98,7 +98,7 @@ export function CollectSection({ data, openInNewTab, mode, onModeChange }: {
   const collectUrl = browser.runtime.getURL('/options.html#collect');
   const shown = data.bookmarks.filter((b) => folderId == null || b.folderId === folderId);
   const pill = (active: boolean) => cn(
-    'rounded-full px-3 py-1 text-xs transition-colors',
+    'inline-flex items-center justify-center text-xs transition-colors [--bw:0px] [--px:0.75rem] [--py:0.25rem]',
     active ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-muted',
   );
 
@@ -140,12 +140,12 @@ export function CollectSection({ data, openInNewTab, mode, onModeChange }: {
       </div>
       {data.folders.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={pill(folderId == null)} onClick={() => setFolderId(null)}>
-            {t('newtab.collectAll')}
+          <button type="button" data-pill="" className={pill(folderId == null)} onClick={() => setFolderId(null)}>
+            <span>{t('newtab.collectAll')}</span>
           </button>
           {data.folders.map((f) => (
-            <button key={f.id} type="button" className={pill(folderId === f.id)} onClick={() => setFolderId(f.id)}>
-              {f.name}
+            <button key={f.id} type="button" data-pill="" className={pill(folderId === f.id)} onClick={() => setFolderId(f.id)}>
+              <span>{f.name}</span>
             </button>
           ))}
         </div>

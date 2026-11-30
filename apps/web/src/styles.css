@@ -39,6 +39,41 @@
   }
 }
 
+@layer components {
+  /*
+   * 药丸按钮几何视觉补偿（Haz 算法）：
+   * - 图标侧外拉到与圆弧同心：py + (1lh - icon) / 2 - px（icon = 1lh 时退化为 py - px）
+   * - 文字侧补回圆角吃掉的平均宽度：r * (1 - pi / 4) * (r / pill)
+   * - --r 基于实际半高 --pill 计算，避免 999px 导致公式失真
+   */
+  .pill-btn {
+    --py: 0.5em;
+    --px: 1em;
+    --pill: calc(var(--py) + 0.5lh + var(--bw, 0px));
+    --r: var(--pill);
+    padding-block: var(--py);
+    padding-inline: var(--px);
+    gap: max(var(--py), var(--px) - (1lh - 1cap) / 2);
+    border-radius: var(--r);
+  }
+
+  .pill-btn > svg {
+    --edge: calc(var(--py) + (1lh - var(--icon-size, 1lh)) / 2 - var(--px));
+  }
+
+  .pill-btn > :not(svg):not(.sr-only) {
+    --edge: calc(var(--r) * (1 - pi / 4) * var(--r) / var(--pill));
+  }
+
+  .pill-btn > :first-child {
+    margin-inline-start: var(--edge, 0px);
+  }
+
+  .pill-btn > :last-child {
+    margin-inline-end: var(--edge, 0px);
+  }
+}
+
 body {
   @apply bg-[#f4f0e6] font-sans text-ink antialiased dark:bg-[#121820] dark:text-slate-100;
 }

@@ -101,9 +101,9 @@ function Layout() {
                   </span>
                 )}
                 {user.pro && (
-                  <span className="mr-1 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#b8862b] to-[#e8c15a] px-2 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="pill-btn mr-1 inline-flex items-center bg-gradient-to-r from-[#b8862b] to-[#e8c15a] text-[11px] font-semibold text-white [--icon-size:0.75rem] [--px:0.5rem] [--py:0.125rem]">
                     <Crown size={12} weight="fill" />
-                    Pro
+                    <span>Pro</span>
                   </span>
                 )}
               </button>

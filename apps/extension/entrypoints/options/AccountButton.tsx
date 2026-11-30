@@ -43,9 +43,12 @@ export function AccountButton({ pro }: { pro: boolean }) {
         </span>
       )}
       {pro && (
-        <span className="mr-1 inline-flex items-center gap-1 rounded-full bg-linear-to-r from-[#b8862b] to-[#e8c15a] px-2 py-0.5 text-xs font-semibold text-white shadow-[0_2px_10px_rgb(184_134_43/0.4)] ring-1 ring-white/50">
+        <span
+          data-pill=""
+          className="mr-1 inline-flex items-center bg-linear-to-r from-[#b8862b] to-[#e8c15a] text-xs font-semibold text-white shadow-[0_2px_10px_rgb(184_134_43/0.4)] ring-1 ring-white/50 [--bw:0px] [--icon-size:0.75rem] [--px:0.5rem] [--py:0.125rem]"
+        >
           <Crown className="size-3" />
-          Pro
+          <span>Pro</span>
         </span>
       )}
     </a>

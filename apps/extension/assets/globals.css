@@ -99,6 +99,50 @@
   }
 }
 
+@layer components {
+  /*
+   * 药丸按钮几何视觉补偿（Haz 算法）：
+   * - 图标侧外拉到与圆弧同心：py + (1lh - icon) / 2 - px（icon = 1lh 时退化为 py - px）
+   * - 文字侧补回圆角吃掉的平均宽度：r * (1 - pi / 4) * (r / pill)
+   * - --r 基于实际半高 --pill 计算，避免 999px 导致公式失真
+   */
+  [data-pill] {
+    --pill: calc(var(--py) + 0.5lh + var(--bw, 1px));
+    --r: var(--pill);
+    padding-block: var(--py);
+    padding-inline: var(--px);
+    gap: max(var(--py), var(--px) - (1lh - 1cap) / 2);
+    border-radius: var(--r);
+  }
+
+  [data-pill] > :is(svg, [data-pill-icon]) {
+    --edge: calc(var(--py) + (1lh - var(--icon-size, 1lh)) / 2 - var(--px));
+  }
+
+  [data-pill] > :not(svg):not([data-pill-icon]):not(.sr-only) {
+    --edge: calc(var(--r) * (1 - pi / 4) * var(--r) / var(--pill));
+  }
+
+  [data-pill] > :first-child {
+    margin-inline-start: var(--edge, 0px);
+  }
+
+  [data-pill] > :last-child {
+    margin-inline-end: var(--edge, 0px);
+  }
+
+  /* 全宽居中按钮的内容不在两端圆弧处，取消端侧偏移以保持严格居中 */
+  [data-pill].w-full > :first-child,
+  [data-pill].flex-1 > :first-child {
+    margin-inline-start: 0px;
+  }
+
+  [data-pill].w-full > :last-child,
+  [data-pill].flex-1 > :last-child {
+    margin-inline-end: 0px;
+  }
+}
+
 .dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);

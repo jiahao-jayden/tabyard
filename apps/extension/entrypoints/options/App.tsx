@@ -88,7 +88,7 @@ export default function App() {
       </div>
 
       <Tabs value={panel} onValueChange={(v) => setPanel(v as PanelId)}>
-        <TabsList className="max-w-full flex-wrap max-sm:rounded-2xl max-sm:[&>button]:px-2">
+        <TabsList className="max-w-full flex-wrap max-sm:rounded-2xl max-sm:[&>button]:[--px:0.625rem]">
           <TabsTrigger value="groups">
             <Layers />
             {t('tabs.groups')}
