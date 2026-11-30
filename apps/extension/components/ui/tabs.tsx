@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cn } from "cn"
 import { Tabs as TabsPrimitive } from "radix-ui"
+import { wrapTextChildren } from "./button"
 
 function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {
   return <TabsPrimitive.Root data-slot="tabs" className={cn("flex flex-col gap-6", className)} {...props} />
@@ -16,16 +17,19 @@ function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimi
   )
 }
 
-function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+function TabsTrigger({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
+      data-pill=""
       className={cn(
-        "inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=active]:bg-secondary data-[state=active]:text-foreground [&_svg]:size-4",
+        "inline-flex items-center justify-center text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none [--bw:0px] [--icon-size:1rem] [--px:1rem] [--py:0.375rem] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=active]:bg-secondary data-[state=active]:text-foreground [&_svg]:size-4",
         className
       )}
       {...props}
-    />
+    >
+      {wrapTextChildren(children)}
+    </TabsPrimitive.Trigger>
   )
 }
 

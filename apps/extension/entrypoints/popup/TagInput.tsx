@@ -58,11 +58,12 @@ export function TagInput({ tags, history, onChange }: {
             <button
               key={tag}
               type="button"
+              data-pill=""
               onClick={() => add(tag)}
-              className="inline-flex h-5 items-center gap-0.5 rounded-full border border-dashed px-1.5 text-xs text-muted-foreground hover:border-solid hover:text-foreground"
+              className="inline-flex items-center border border-dashed text-xs text-muted-foreground [--icon-size:0.75rem] [--px:0.375rem] [--py:0.0625rem] hover:border-solid hover:text-foreground"
             >
               <Plus className="size-3" />
-              {tag}
+              <span>{tag}</span>
             </button>
           ))}
         </div>

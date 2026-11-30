@@ -115,11 +115,11 @@
     border-radius: var(--r);
   }
 
-  [data-pill] > svg {
+  [data-pill] > :is(svg, [data-pill-icon]) {
     --edge: calc(var(--py) + (1lh - var(--icon-size, 1lh)) / 2 - var(--px));
   }
 
-  [data-pill] > :not(svg):not(.sr-only) {
+  [data-pill] > :not(svg):not([data-pill-icon]):not(.sr-only) {
     --edge: calc(var(--r) * (1 - pi / 4) * var(--r) / var(--pill));
   }
 

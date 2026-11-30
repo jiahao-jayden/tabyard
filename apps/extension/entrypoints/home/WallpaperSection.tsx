@@ -193,14 +193,15 @@ function CuratedTab({ source }: { source: WallpaperSource }) {
           <button
             key={c}
             type="button"
+            data-pill=""
             aria-pressed={category === c}
             className={cn(
-              'rounded-full px-3 py-1 text-xs transition-colors',
+              'inline-flex items-center justify-center text-xs transition-colors [--bw:0px] [--px:0.75rem] [--py:0.25rem]',
               category === c ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent',
             )}
             onClick={() => setCategory(c)}
           >
-            {t(`newtab.wallpaperCategory_${c}`)}
+            <span>{t(`newtab.wallpaperCategory_${c}`)}</span>
           </button>
         ))}
       </div>

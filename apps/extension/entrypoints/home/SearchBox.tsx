@@ -179,13 +179,14 @@ export function SearchBox({ settings, candidates, onOpenSettings }: {
           <button
             type="button"
             aria-label={t('newtab.engineTitle')}
-            className="flex h-8 shrink-0 items-center gap-2 rounded-full bg-muted px-2.5 text-xs font-medium"
+            data-pill=""
+            className="flex shrink-0 items-center bg-muted text-xs leading-5 font-medium [--bw:0px] [--icon-size:0.75rem] [--px:0.625rem] [--py:0.375rem]"
             onClick={togglePanel}
           >
-            <span className="flex size-5 items-center justify-center rounded bg-white">
+            <span data-pill-icon="" className="flex size-5 items-center justify-center rounded bg-white [--icon-size:1.25rem]">
               <SourceIcon source={source} className="size-3.5" />
             </span>
-            {source.label}
+            <span>{source.label}</span>
             <span className="font-normal text-muted-foreground">{t('newtab.current')}</span>
             <ChevronDown className="size-3 text-muted-foreground" />
           </button>
