@@ -13,6 +13,26 @@ export interface ChangelogEntry {
 /** 更新日志，最新在前。扩展升级提示和官网 /changelog 共用；发版时在最前面加一条，版本号与扩展 package.json 一致；应用店上架状态由官网实时查询，不用在这里维护 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.8.1',
+    date: '2026-12-03',
+    zh: {
+      title: '右键下载 X 视频',
+      items: [
+        '在 X 上右键点击视频，选择「下载视频」。Tabyard 会保存播放器提供的最高码率 MP4。',
+        '页面底部的气泡会显示下载进度。视频交给浏览器保存后，气泡会显示对勾并淡出。',
+        '调整了扩展中部分胶囊按钮的图标和文字间距。',
+      ],
+    },
+    en: {
+      title: 'Download X videos from the right-click menu',
+      items: [
+        'Right-click a video on X and select Download video. Tabyard saves the highest-bitrate MP4 offered by the player.',
+        'Follow the download in a bubble at the bottom of the page. A checkmark appears before the bubble fades out when the video is handed to the browser.',
+        'Adjusted the spacing between icons and labels in some pill-shaped extension buttons.',
+      ],
+    },
+  },
+  {
     version: '1.8.0',
     date: '2026-11-29',
     zh: {
