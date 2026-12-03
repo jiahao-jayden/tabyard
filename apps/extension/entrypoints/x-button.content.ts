@@ -2,11 +2,10 @@
 // 只在用户开启该功能并授权 x.com 后，由 utils/x/button-script.ts 运行时注册
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
-import en from '@/locales/en.json';
-import zhCN from '@/locales/zh-CN.json';
 import type { CollectData } from '@/utils/collect/store';
 import { COLLECT_KEY, normalizeUrl } from '@/utils/collect/url';
 import { extractTweet } from '@/utils/x/extract';
+import { loadXLabels } from '@/utils/x/labels';
 
 const BUTTON_ATTR = 'data-tabyard-button';
 const ICON_PATH = '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>';
@@ -19,12 +18,6 @@ declare global {
   }
 }
 
-async function loadLabels(): Promise<{ save: string; saved: string }> {
-  const { language } = await browser.storage.local.get('language');
-  const zh = language === 'zh-CN' || (language !== 'en' && navigator.language.toLowerCase().startsWith('zh'));
-  return (zh ? zhCN : en).xButton;
-}
-
 export default defineContentScript({
   matches: ['*://x.com/*', '*://twitter.com/*'],
   registration: 'runtime',
@@ -32,7 +25,7 @@ export default defineContentScript({
     if (window.__tabyardXButton) return;
     window.__tabyardXButton = true;
 
-    const labels = await loadLabels();
+    const { xButton: labels } = await loadXLabels();
     let saved = new Set<string>();
     const loadSaved = async () => {
       const data = (await browser.storage.local.get(COLLECT_KEY))[COLLECT_KEY] as Partial<CollectData> | undefined;

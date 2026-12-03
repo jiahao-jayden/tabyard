@@ -355,6 +355,15 @@
     "save": "Save to Tabyard",
     "saved": "Saved to Tabyard — click to remove"
   },
+  "xVideo": {
+    "download": "Download video",
+    "provider": "Provided by Tabyard",
+    "preparing": "Preparing video download…",
+    "downloading": "Downloading video…",
+    "downloadReady": "Video sent to browser downloads",
+    "unavailable": "X didn’t provide an MP4 for this video.",
+    "failed": "Couldn’t download the video. Please try again."
+  },
   "x": {
     "open": "X bookmarks",
     "title": "X bookmarks",

@@ -1,0 +1,188 @@
+button[data-tabyard-x-video] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  white-space: normal;
+}
+
+button[data-tabyard-x-video] > #tabyard-x-video-provider {
+  color: color-mix(in srgb, currentColor 68%, transparent);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+button[data-tabyard-x-video]:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+button[data-tabyard-x-video]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+button[data-tabyard-x-video]:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+[data-tabyard-x-video-status] {
+  position: fixed;
+  z-index: 2147483647;
+  left: 50%;
+  bottom: 24px;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  width: min(288px, calc(100vw - 32px));
+  min-height: 48px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 10px 17px;
+  border: 1px solid #ffffff24;
+  border-radius: 999px;
+  background: #182730;
+  color: #f6fbff;
+  box-shadow: 0 8px 26px #0c1c3c33, inset 0 1px 0 #ffffff16;
+  font: 500 14px/20px system-ui, sans-serif;
+  text-wrap: pretty;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 5px);
+  transition: opacity 240ms ease-out, transform 240ms ease-out, background-color 260ms ease-out;
+}
+
+[data-tabyard-x-video-status][data-visible] {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+[data-tabyard-x-video-liquid] {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: var(--tabyard-x-video-fill, 0%);
+  overflow: hidden;
+  border-radius: 0 22px 14px 0 / 0 57% 48% 0;
+  background: radial-gradient(ellipse at 100% 18%, #a0dfff44, transparent 45%),
+    linear-gradient(100deg, #173e56, #236587);
+  box-shadow: inset -1px 1px 0 #a7e8ff5e;
+  opacity: 0;
+  transition: width 200ms ease-out, opacity 210ms ease-out;
+}
+
+[data-state="progress"] > [data-tabyard-x-video-liquid] {
+  opacity: 1;
+}
+
+[data-state="progress"][data-indeterminate] > [data-tabyard-x-video-liquid] {
+  width: 46%;
+  border-radius: 50% 22px 18px 50% / 50% 60% 48% 50%;
+  animation: tabyard-x-video-flow 1550ms ease-in-out infinite;
+}
+
+[data-state="progress"] > [data-tabyard-x-video-liquid]::after {
+  content: "";
+  position: absolute;
+  inset: -20% 0 -20% auto;
+  width: min(22px, 100%);
+  border-radius: 50%;
+  background: linear-gradient(110deg, transparent, #a9e7ff45);
+  transform-origin: right center;
+  animation: tabyard-x-video-ripple 1450ms ease-in-out infinite alternate;
+}
+
+@keyframes tabyard-x-video-flow {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(220%); }
+}
+
+@keyframes tabyard-x-video-ripple {
+  from { transform: translateY(-12%) scaleX(0.65) rotate(-7deg); }
+  to { transform: translateY(12%) scaleX(1) rotate(7deg); }
+}
+
+[data-tabyard-x-video-row],
+[data-tabyard-x-video-success] {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  transition: opacity 170ms ease-out, transform 170ms ease-out;
+}
+
+[data-tabyard-x-video-row] {
+  justify-content: space-between;
+}
+
+[data-tabyard-x-video-percent] {
+  flex-shrink: 0;
+  color: #d1eaff;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-tabyard-x-video-percent]:empty {
+  display: none;
+}
+
+[data-tabyard-x-video-success] {
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+[data-tabyard-x-video-success]::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 10px;
+  height: 6px;
+  box-sizing: border-box;
+  border-bottom: 2px solid #a6f3cf;
+  border-left: 2px solid #a6f3cf;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+[data-tabyard-x-video-status][data-state="success"] {
+  background: #173e32;
+}
+
+[data-state="success"] > [data-tabyard-x-video-liquid] {
+  transition-delay: 0ms, 140ms;
+}
+
+[data-state="success"] > [data-tabyard-x-video-row] {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+
+[data-state="success"] > [data-tabyard-x-video-success] {
+  opacity: 1;
+  transform: none;
+  transition-delay: 100ms;
+}
+
+[data-tabyard-x-video-status] > :is(progress, [role="status"]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tabyard-x-video-status],
+  [data-tabyard-x-video-status] > *,
+  [data-tabyard-x-video-status] > *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
