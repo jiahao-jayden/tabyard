@@ -355,6 +355,15 @@
     "save": "收藏到 Tabyard",
     "saved": "已收藏到 Tabyard，点击取消"
   },
+  "xVideo": {
+    "download": "下载视频",
+    "provider": "由 Tabyard 提供",
+    "preparing": "正在准备下载视频…",
+    "downloading": "正在下载视频…",
+    "downloadReady": "视频已交给浏览器保存",
+    "unavailable": "X 没有提供这个视频的 MP4 文件。",
+    "failed": "视频下载失败，请重试。"
+  },
   "x": {
     "open": "X 书签",
     "title": "X 书签",

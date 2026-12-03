@@ -309,7 +309,7 @@ export default defineBackground(() => {
       return true;
     }
     // 来自 x.com 页面上的脚本或设置页的消息
-    const reply = handleXMessage(msg);
+    const reply = handleXMessage(msg, sender);
     if (reply) {
       void reply.then(sendResponse, () => sendResponse(undefined));
       return true;
